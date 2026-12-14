@@ -27,10 +27,30 @@ class ListaDupla:
 
         self.tamanho += 1
 
+    def inserir_fim_0049(self, valor):
+        novo = No(valor)
+
+        if self.fim is None:
+            self.inicio = novo
+            self.fim = novo
+        else:
+            self.fim.prox = novo
+            novo.ant = self.fim
+            self.fim = novo
+
+        self.tamanho += 1
+
+
 if __name__ == "__main__":
+
+    # Testando a inserção no início da lista
     lista = ListaDupla()
     lista.inserir_inicio_0049(10)
     print(lista.inicio.valor, lista.fim.valor, lista.tamanho) 
     lista.inserir_inicio_0049(20)
     print(lista.inicio.valor, lista.fim.valor, lista.tamanho)
 
+    # Testando a inserção no fim da lista
+    lista.inserir_fim_0049(10)
+    lista.inserir_fim_0049(20)
+    print(lista.inicio.valor, lista.fim.valor, lista.tamanho)  # esperado: 10 20 2
