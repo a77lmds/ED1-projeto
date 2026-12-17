@@ -57,6 +57,23 @@ class ListaDupla:
 
         return valor
 
+    def remover_fim_0049(self):
+        if self.fim is None:
+            return None
+
+        valor = self.fim.valor
+
+        if self.inicio is self.fim:
+            self.inicio = None
+            self.fim = None
+        else:
+            self.fim = self.fim.ant
+            self.fim.prox = None
+
+        self.tamanho -= 1
+
+        return valor
+
 if __name__ == "__main__":
 
     # Testando a inserção no início da lista
@@ -74,17 +91,18 @@ if __name__ == "__main__":
 
     # Testando a remoção do início da lista
     lista3 = ListaDupla()
-
     lista3.inserir_inicio_0049(10)
     lista3.inserir_inicio_0049(20)
-
     print(lista3.remover_inicio_0049())  # esperado: 20
-
-    print(lista3.inicio.valor, lista3.fim.valor, lista3.tamanho)
-    # esperado: 10 10 1
-
+    print(lista3.inicio.valor, lista3.fim.valor, lista3.tamanho) # esperado: 10 10 1
     print(lista3.remover_inicio_0049())  # esperado: 10
+    print(lista3.inicio, lista3.fim, lista3.tamanho) # esperado: None None 0
 
-    print(lista3.inicio, lista3.fim, lista3.tamanho)
-    # esperado: None None 0
 
+    lista4 = ListaDupla()
+    lista4.inserir_fim_0049(10)
+    lista4.inserir_fim_0049(20)
+    print(lista4.remover_fim_0049())  # esperado: 20
+    print(lista4.inicio.valor, lista4.fim.valor, lista4.tamanho) # esperado: 10 10 1
+    print(lista4.remover_fim_0049())  # esperado: 10
+    print(lista4.inicio, lista4.fim, lista4.tamanho) # esperado: None None 0
