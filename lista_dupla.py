@@ -107,6 +107,23 @@ class ListaDupla:
         return True
 
 
+    def liberar_0049(self):
+        atual = self.inicio
+
+        while atual is not None:
+            proximo = atual.prox
+
+            atual.prox = None
+            atual.ant = None
+
+            atual = proximo
+
+        self.inicio = None
+        self.fim = None
+        self.tamanho = 0
+
+
+
 if __name__ == "__main__":
 
     # Testando a inserção no início da lista
@@ -167,3 +184,13 @@ if __name__ == "__main__":
     print(lista6.inicio, lista6.fim, lista6.tamanho) # esperado: None None 0
     # Tentando remover um valor inexistente
     print(lista6.remover_valor_0049(99))  # esperado: False
+
+    # Testando a liberação da lista
+    lista7 = ListaDupla()
+    lista7.inserir_fim_0049(10)
+    lista7.inserir_fim_0049(20)
+    lista7.inserir_fim_0049(30)
+    lista7.liberar_0049()
+    print(lista7.inicio, lista7.fim, lista7.tamanho) # esperado: None None 0
+    # Testando com a lista vazia
+    ListaDupla().liberar_0049()
