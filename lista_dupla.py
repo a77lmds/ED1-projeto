@@ -74,6 +74,17 @@ class ListaDupla:
 
         return valor
 
+    def buscar_0049(self, valor):
+        atual = self.inicio
+
+        while atual is not None:
+            if atual.valor == valor:
+                return atual
+
+            atual = atual.prox
+
+        return None
+
 if __name__ == "__main__":
 
     # Testando a inserção no início da lista
@@ -106,3 +117,11 @@ if __name__ == "__main__":
     print(lista4.inicio.valor, lista4.fim.valor, lista4.tamanho) # esperado: 10 10 1
     print(lista4.remover_fim_0049())  # esperado: 10
     print(lista4.inicio, lista4.fim, lista4.tamanho) # esperado: None None 0
+
+    lista5 = ListaDupla()
+    lista5.inserir_fim_0049(10)
+    lista5.inserir_fim_0049(20)
+    no = lista5.buscar_0049(20)
+    print(no.valor if no else None)  # esperado: 20
+    print(lista5.buscar_0049(99))  # esperado: None
+    print(ListaDupla().buscar_0049(10))  # esperado: None
