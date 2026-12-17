@@ -85,6 +85,28 @@ class ListaDupla:
 
         return None
 
+    
+    def remover_valor_0049(self, valor):
+        atual = self.buscar_0049(valor)
+
+        if atual is None:
+            return False
+
+        if atual is self.inicio:
+            self.remover_inicio_0049()
+
+        elif atual is self.fim:
+            self.remover_fim_0049()
+
+        else:
+            atual.ant.prox = atual.prox
+            atual.prox.ant = atual.ant
+
+            self.tamanho -= 1
+
+        return True
+
+
 if __name__ == "__main__":
 
     # Testando a inserção no início da lista
@@ -109,7 +131,7 @@ if __name__ == "__main__":
     print(lista3.remover_inicio_0049())  # esperado: 10
     print(lista3.inicio, lista3.fim, lista3.tamanho) # esperado: None None 0
 
-
+    # Testando a remoção do fim da lista
     lista4 = ListaDupla()
     lista4.inserir_fim_0049(10)
     lista4.inserir_fim_0049(20)
@@ -118,6 +140,8 @@ if __name__ == "__main__":
     print(lista4.remover_fim_0049())  # esperado: 10
     print(lista4.inicio, lista4.fim, lista4.tamanho) # esperado: None None 0
 
+
+    # Testando buscar um valor na lista
     lista5 = ListaDupla()
     lista5.inserir_fim_0049(10)
     lista5.inserir_fim_0049(20)
@@ -125,3 +149,21 @@ if __name__ == "__main__":
     print(no.valor if no else None)  # esperado: 20
     print(lista5.buscar_0049(99))  # esperado: None
     print(ListaDupla().buscar_0049(10))  # esperado: None
+
+    # Testando a remoção de um valor específico
+    lista6 = ListaDupla()
+    lista6.inserir_fim_0049(10)
+    lista6.inserir_fim_0049(20)
+    lista6.inserir_fim_0049(30)
+    # Removendo o elemento do meio
+    print(lista6.remover_valor_0049(20))  # esperado: True
+    # Conferindo os elementos restantes
+    print(lista6.inicio.valor, lista6.fim.valor, lista6.tamanho) # esperado: 10 30 2
+    # Removendo o elemento do início
+    print(lista6.remover_valor_0049(10))  # esperado: True
+    print(lista6.inicio.valor, lista6.fim.valor, lista6.tamanho) # esperado: 30 30 1
+    # Removendo o elemento do fim
+    print(lista6.remover_valor_0049(30))  # esperado: True
+    print(lista6.inicio, lista6.fim, lista6.tamanho) # esperado: None None 0
+    # Tentando remover um valor inexistente
+    print(lista6.remover_valor_0049(99))  # esperado: False
