@@ -25,11 +25,9 @@ if __name__ == "__main__":
     pilha = Pilha()
 
     pilha.empilhar_0049(10)
-    pilha.empilhar_0049(20)
-
+    pilha.empilhar_0049(10)
+    
     print(pilha.topo_0049())        
-
     print(pilha.desempilhar_0049()) 
     print(pilha.desempilhar_0049()) 
-
     print(pilha.vazia_0049())  
