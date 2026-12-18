@@ -23,13 +23,11 @@ class Fila:
 if __name__ == "__main__":
 
     fila = Fila()
-
+    
     fila.enfileirar_0049(10)
-    fila.enfileirar_0049(20)
+    fila.enfileirar_0049(14)
 
-    print(fila.frente_0049())          # esperado: 10
-
-    print(fila.desenfileirar_0049())   # esperado: 10
-    print(fila.desenfileirar_0049())   # esperado: 20
-
-    print(fila.vazia_0049())           # esperado: True
+    print(fila.frente_0049())     
+    print(fila.desenfileirar_0049())   
+    print(fila.desenfileirar_0049())   
+    print(fila.vazia_0049())   
