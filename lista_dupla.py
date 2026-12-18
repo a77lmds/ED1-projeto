@@ -130,67 +130,76 @@ if __name__ == "__main__":
     lista = ListaDupla()
     lista.inserir_inicio_0049(10)
     print(lista.inicio.valor, lista.fim.valor, lista.tamanho) 
-    lista.inserir_inicio_0049(20)
+    lista.inserir_inicio_0049(14)
     print(lista.inicio.valor, lista.fim.valor, lista.tamanho)
+    print()
 
     # Testando a inserção no fim da lista
     lista2 = ListaDupla()
     lista2.inserir_fim_0049(10)
-    lista2.inserir_fim_0049(20)
+    lista2.inserir_fim_0049(14)
     print(lista2.inicio.valor, lista2.fim.valor, lista2.tamanho) 
+    print()
 
     # Testando a remoção do início da lista
     lista3 = ListaDupla()
     lista3.inserir_inicio_0049(10)
-    lista3.inserir_inicio_0049(20)
+    lista3.inserir_inicio_0049(14)
     print(lista3.remover_inicio_0049()) 
     print(lista3.inicio.valor, lista3.fim.valor, lista3.tamanho) 
     print(lista3.remover_inicio_0049()) 
     print(lista3.inicio, lista3.fim, lista3.tamanho) 
+    print()
 
     # Testando a remoção do fim da lista
     lista4 = ListaDupla()
     lista4.inserir_fim_0049(10)
-    lista4.inserir_fim_0049(20)
+    lista4.inserir_fim_0049(14)
     print(lista4.remover_fim_0049())  
     print(lista4.inicio.valor, lista4.fim.valor, lista4.tamanho) 
     print(lista4.remover_fim_0049())  
     print(lista4.inicio, lista4.fim, lista4.tamanho) 
-
+    print()
 
     # Testando buscar um valor na lista
     lista5 = ListaDupla()
     lista5.inserir_fim_0049(10)
-    lista5.inserir_fim_0049(20)
-    no = lista5.buscar_0049(20)
+    lista5.inserir_fim_0049(14)
+    no = lista5.buscar_0049(14)
     print(no.valor if no else None)  
     print(lista5.buscar_0049(99))  
     print(ListaDupla().buscar_0049(10))  
+    print()
 
     # Testando a remoção de um valor específico
     lista6 = ListaDupla()
     lista6.inserir_fim_0049(10)
-    lista6.inserir_fim_0049(20)
-    lista6.inserir_fim_0049(30)
+    lista6.inserir_fim_0049(14)
+    lista6.inserir_fim_0049(19)
+    print()
+
     # Removendo o elemento do meio
-    print(lista6.remover_valor_0049(20))  
+    print(lista6.remover_valor_0049(14))  
     # Conferindo os elementos restantes
     print(lista6.inicio.valor, lista6.fim.valor, lista6.tamanho) 
     # Removendo o elemento do início
     print(lista6.remover_valor_0049(10))  
     print(lista6.inicio.valor, lista6.fim.valor, lista6.tamanho) 
     # Removendo o elemento do fim
-    print(lista6.remover_valor_0049(30))  
+    print(lista6.remover_valor_0049(19))  
     print(lista6.inicio, lista6.fim, lista6.tamanho) 
     # Tentando remover um valor inexistente
     print(lista6.remover_valor_0049(99))  
+    print()
 
     # Testando a liberação da lista
     lista7 = ListaDupla()
     lista7.inserir_fim_0049(10)
-    lista7.inserir_fim_0049(20)
-    lista7.inserir_fim_0049(30)
+    lista7.inserir_fim_0049(14)
+    lista7.inserir_fim_0049(19)
     lista7.liberar_0049()
-    print(lista7.inicio, lista7.fim, lista7.tamanho) 
+    print(lista7.inicio, lista7.fim, lista7.tamanho)
+    print()
+
     # Testando com a lista vazia
     ListaDupla().liberar_0049()
