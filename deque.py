@@ -23,20 +23,17 @@ if __name__ == "__main__":
 
     # Inserindo elementos
     deque.inserir_frente_0049(10)
-    deque.inserir_tras_0049(20)
-    deque.inserir_frente_0049(5)
-    deque.inserir_tras_0049(30)
+    deque.inserir_tras_0049(10)
+    deque.inserir_frente_0049(14)
+    deque.inserir_tras_0049(19)
 
-    # Estado esperado: 5 -> 10 -> 20 -> 30
 
     # Removendo pelas duas extremidades
-    print(deque.remover_frente_0049())  #esperado: 5
-    print(deque.remover_tras_0049())    #esperado: 30
+    print(deque.remover_frente_0049())  
+    print(deque.remover_tras_0049())    
 
-    # Estado esperado: 10 -> 20
-
-    print(deque.remover_frente_0049())  #esperado: 10
-    print(deque.remover_tras_0049())    #esperado: 20
+    print(deque.remover_frente_0049())  
+    print(deque.remover_tras_0049())    
 
     # Estado final
     print(deque.lista.inicio, deque.lista.fim, deque.lista.tamanho)
